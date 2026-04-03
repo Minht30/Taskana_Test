@@ -1,0 +1,22 @@
+{
+  "id": "chatcmpl-560",
+  "object": "chat.completion",
+  "created": 1775176503,
+  "model": "codeqwen:v1.5-chat",
+  "system_fingerprint": "fp_ollama",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```java\nimport org.junit.jupiter.api.Test;\n\nclass SimpleParserTest {\n\n  @Test\n  void shouldParseLong() {\n    SimpleParser<Long> parser = new SimpleParser<>(Long.class, Long::parseLong);\n\n    Optional<Long> result = parser.parse(\"1234567890\", \",\", Long.class);\n\n    assertThat(result).contains(1234567890L);\n  }\n\n  @Test\n  void shouldParseDouble() {\n    SimpleParser<Double> parser = new SimpleParser<>(Double.class, Double::parseDouble);\n\n    Optional<Double> result = parser.parse(\"3.14159\", \",\", Double.class);\n\n    assertThat(result).contains(3.14159);\n  }\n\n  @Test\n  void shouldParseBoolean() {\n    SimpleParser<Boolean> parser = new SimpleParser<>(Boolean.class, Boolean::parseBoolean);\n\n    Optional<Boolean> resultTrue = parser.parse(\"true\", \",\", Boolean.class);\n    Optional<Boolean> resultFalse = parser.parse(\"false\", \",\", Boolean.class);\n\n    assertThat(resultTrue).contains(true);\n    assertThat(resultFalse).contains(false);\n  }\n\n  @Test\n  void shouldParseString() {\n    SimpleParser<String> parser = new SimpleParser<>(String.class, Function.identity());\n\n    Optional<String> result = parser.parse(\"Hello, World!\", \",\", String.class);\n\n    assertThat(result).contains(\"Hello, World!\");\n  }\n}\n```"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 1057,
+    "completion_tokens": 359,
+    "total_tokens": 1416
+  }
+}

@@ -1,0 +1,9 @@
+ChatUniTest pilot summary
+Date: 2026-04-02
+Target: pro.taskana.common.internal.configuration.parser.SimpleParser
+Goal: class
+Module: taskana-common
+Model: codeqwen:v1.5-chat via Ollama local OpenAI-compatible endpoint
+Outcome: BUILD FAILURE before test generation
+Observed failure: JavaParser StackOverflowError during class parsing/type resolution
+Interpretation: Even a lower-coupling parser class in taskana-common still triggers the same parser recursion failure, so the issue is not limited to the working-time package.

@@ -1,0 +1,11 @@
+Direct Ollama sanity check against the OpenAI-compatible endpoint produced a generic JUnit example unrelated to the real TASKANA API.
+
+Observed behavior:
+- The local endpoint responded successfully.
+- The model returned a fabricated Utility class and incorrect assertions.
+- This confirms that raw prompting alone is not enough for the course experiment; a project-aware generation workflow is needed.
+
+Representative response summary:
+- invented a fake Utility.partitionBasedOnSize signature
+- used mismatched array-based assertions not applicable to TASKANA CollectionUtil
+- did not use TASKANA package names or actual method parameters

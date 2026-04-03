@@ -1,0 +1,9 @@
+ChatUniTest pilot summary
+Date: 2026-04-02
+Target: pro.taskana.common.internal.util.EnumUtil#allValuesExceptFor
+Goal: methodWithoutOverload
+Module: taskana-common
+Model: codeqwen:v1.5-chat via Ollama local OpenAI-compatible endpoint
+Outcome: BUILD FAILURE before test generation
+Observed failure: Index 1 out of bounds for length 1
+Interpretation: The plugin's method-selection path is still broken on this target even when using a fresh tmpOutput directory, so no generated test file was emitted.

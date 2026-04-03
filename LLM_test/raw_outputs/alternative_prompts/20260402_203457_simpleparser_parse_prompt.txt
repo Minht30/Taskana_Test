@@ -1,0 +1,113 @@
+You are generating a JUnit 5 test candidate for a Java project.
+
+Project: TASKANA
+Module: taskana-common
+Target class file: common/taskana-common/src/main/java/pro/taskana/common/internal/configuration/parser/SimpleParser.java
+Target method: parse
+Baseline source: Mutation
+Existing manual baseline tests are provided below.
+
+Requirements:
+- Produce exactly one Java test class.
+- Use JUnit 5.
+- Use AssertJ if helpful.
+- Focus on useful edge cases not already covered by the baseline tests.
+- Keep the test self-contained.
+- Do not explain anything outside the code.
+- Return the answer as a single fenced ```java code block.
+- If the method is static, call it directly.
+- If helper enums or small fixtures are needed, define them inside the test class.
+
+TARGET SOURCE:
+package pro.taskana.common.internal.configuration.parser;
+
+import static java.util.function.Predicate.not;
+
+import java.lang.reflect.Type;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Optional;
+import java.util.function.Function;
+import java.util.regex.Pattern;
+import pro.taskana.common.api.exceptions.SystemException;
+import pro.taskana.common.internal.util.ReflectionUtil;
+
+public class SimpleParser<T> implements PropertyParser<T> {
+
+  private final Class<?> targetClass;
+  private final Function<String, T> parseFunction;
+
+  public SimpleParser(Class<?> targetClass, Function<String, T> parseFunction) {
+    this.targetClass = targetClass;
+    this.parseFunction = parseFunction;
+  }
+
+  @Override
+  public Optional<T> parse(String value, String separator, Type type) {
+    Class<?> rawClass = ReflectionUtil.getRawClass(type);
+    if (!getTargetClass().isAssignableFrom(ReflectionUtil.wrap(rawClass))) {
+      throw new SystemException(
+          String.format(
+              "Cannot initialize '%s' because target type '%s' is not a '%s'",
+              value, rawClass, getTargetClass()));
+    }
+    return Optional.ofNullable(value).map(it -> parseFunction.apply(value));
+  }
+
+  @Override
+  public Class<?> getTargetClass() {
+    return targetClass;
+  }
+
+  protected static List<String> splitStringAndTrimElements(String str, String separator) {
+    return Arrays.stream(str.split(Pattern.quote(separator)))
+        .filter(not(String::isEmpty))
+        .map(String::trim)
+        .toList();
+  }
+}
+
+
+EXISTING BASELINE TESTS:
+FILE: Mutation_test/SimpleParserTest.java
+package pro.taskana.common.internal.configuration.parser;
+
+import static org.assertj.core.api.Assertions.*;
+
+import java.util.Optional;
+import org.junit.jupiter.api.Test;
+import pro.taskana.common.api.exceptions.SystemException;
+
+class SimpleParserTest {
+
+  @Test
+  void shouldParseInteger() {
+    SimpleParser<Integer> parser = new SimpleParser<>(Integer.class, Integer::parseInt);
+
+    Optional<Integer> result = parser.parse("42", ",", Integer.class);
+
+    assertThat(result).contains(42);
+  }
+
+  @Test
+  void shouldReturnEmptyForNullValue() {
+    SimpleParser<Integer> parser = new SimpleParser<>(Integer.class, Integer::parseInt);
+
+    assertThat(parser.parse(null, ",", Integer.class)).isEmpty();
+  }
+
+  @Test
+  void shouldThrowExceptionWhenTargetTypeDoesNotMatch() {
+    SimpleParser<Integer> parser = new SimpleParser<>(Integer.class, Integer::parseInt);
+
+    assertThatThrownBy(() -> parser.parse("42", ",", String.class))
+        .isInstanceOf(SystemException.class)
+        .hasMessageContaining("is not a");
+  }
+
+  @Test
+  void splitStringAndTrimElementsShouldSplitTrimAndRemoveEmptyValues() {
+    assertThat(SimpleParser.splitStringAndTrimElements(" a , , b , c ", ","))
+        .containsExactly("a", "", "b", "c");
+  }
+}

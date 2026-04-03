@@ -1,0 +1,22 @@
+{
+  "id": "chatcmpl-42",
+  "object": "chat.completion",
+  "created": 1775198256,
+  "model": "codeqwen:v1.5-chat",
+  "system_fingerprint": "fp_ollama",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```java\nimport org.junit.jupiter.api.Test;\nimport static org.assertj.core.api.Assertions.assertThat;\nimport static org.assertj.core.api.Assertions.assertThatThrownBy;\n\nenum Color {\n    RED, GREEN, BLUE\n}\n\npublic class EnumUtilTest {\n\n    @Test\n    void shouldReturnAllExceptSingleValue() {\n        Color[] result = EnumUtil.allValuesExceptFor(Color.RED);\n        assertThat(result).containsExactlyInAnyOrder(Color.GREEN, Color.BLUE);\n    }\n\n    @Test\n    void shouldReturnAllExceptSubset() {\n        Color[] result = EnumUtil.allValuesExceptFor(Color.RED, Color.BLUE);\n        assertThat(result).containsExactly(Color.GREEN);\n    }\n\n    @Test\n    void shouldReturnEmptyWhenAllValuesExcluded() {\n        Color[] result = EnumUtil.allValuesExceptFor(Color.RED, Color.GREEN, Color.BLUE);\n        assertThat(result).isEmpty();\n    }\n\n    @Test\n    void shouldIgnoreDuplicatesInInput() {\n        Color[] result = EnumUtil.allValuesExceptFor(Color.RED, Color.RED);\n        assertThat(result).containsExactlyInAnyOrder(Color.GREEN, Color.BLUE);\n    }\n\n    @Test\n    void shouldReturnAllWhenNoExclusion() {\n        Color[] result = EnumUtil.allValuesExceptFor();\n        assertThat(result).containsExactlyInAnyOrder(Color.RED, Color.GREEN, Color.BLUE);\n    }\n\n    @Test\n    void shouldReturnEmptyArrayWhenNoEnumValues() {\n        enum NoEnums {}\n        Color[] result = EnumUtil.allValuesExceptFor(NoEnums.class);\n        assertThat(result).isEmpty();\n    }\n\n    @Test\n    void shouldThrowExceptionWhenClassNotEnum() {\n        assertThatThrownBy(() -> EnumUtil.allValuesExceptFor(String.class))\n                .isInstanceOf(IllegalArgumentException.class)\n                .hasMessageContaining(\"must be an enum\");\n    }\n\n    @Test\n    void shouldReturnAllWhenNullInput() {\n        Color[] result = EnumUtil.allValuesExceptFor((Color[]) null);\n        assertThat(result).containsExactlyInAnyOrder(Color.RED, Color.GREEN, Color.BLUE);\n    }\n\n}\n```"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 1085,
+    "completion_tokens": 602,
+    "total_tokens": 1687
+  }
+}

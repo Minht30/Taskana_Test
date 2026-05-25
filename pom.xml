@@ -41,7 +41,7 @@
     <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
 
     <version.mybatis>3.5.16</version.mybatis>
-    <version.json>20240303</version.json>
+    <version.json>20260522</version.json>
 
     <!-- build dependencies -->
     <version.checkstyle>10.17.0</version.checkstyle>
